@@ -6,107 +6,56 @@ import com.mojodojo.app.contactInformation.domain.ContactInformation;
 import com.mojodojo.app.dojo.domain.model.Dojo;
 import com.mojodojo.app.member.domain.model.Member;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * Represents a Organization entity in the application.
+ */
+@Entity
+@Table(name = "organizations")
+@Data // Generates getters, setters, toString, equals, and hashCode methods.
+@NoArgsConstructor // Generates a no-args constructor.
+@AllArgsConstructor // Generates a constructor with all arguments.
+@Builder // Generates a builder pattern for creating instances.
 public class Organization {
 
     // Fields
 
     // Organization Information
-    public String id;
+    @Id
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.AUTO)
+    public Long id;
     public String name;
     public String info;
 
+    // Contact Information
+    @Embedded
+    public ContactInformation contactInformation;
+
     // Organization Relationships
-    public String organizationHeadId;
+    // reflects the organization's head member
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "organizationHead", referencedColumnName = "id")
     public Member organizationHead;
-    public List<String> dojoIds;
+    // reflects the organization's dojos
+    @OneToMany(mappedBy = "organization", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     public List<Dojo> dojos;
+
     // public String organizationTopId;
     // public Organization organizationTop;
     // public List<String> organizationSubIds;
     // public List<Organization> organizationSub;
-
-    // Contact Information
-    public ContactInformation contactInformation;
-
-    // Getters and Setters
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getInfo() {
-        return info;
-    }
-
-    public void setInfo(String info) {
-        this.info = info;
-    }
-
-    public String getOrganizationHeadId() {
-        return organizationHeadId;
-    }
-
-    public void setOrganizationHeadId(String organizationHeadId) {
-        this.organizationHeadId = organizationHeadId;
-    }
-
-    public Member getOrganizationHead() {
-        return organizationHead;
-    }
-
-    public void setOrganizationHead(Member organizationHead) {
-        this.organizationHead = organizationHead;
-    }
-
-    public List<Dojo> getDojos() {
-        return dojos;
-    }
-
-    public void setDojos(List<Dojo> dojos) {
-        this.dojos = dojos;
-    }
-
-    public ContactInformation getContactInformation() {
-        return contactInformation;
-    }
-
-    public void setContactInformation(ContactInformation contactInformation) {
-        this.contactInformation = contactInformation;
-    }
-
-    // Default constructor
-    public Organization() {
-    }
-
-    // Parameterized constructor
-    public Organization(String id, String name, String info, String organizationHeadId, Member organizationHead,
-            List<String> dojoIds, List<Dojo> dojos, ContactInformation contactInformation) {
-        this.id = id;
-        this.name = name;
-        this.info = info;
-        this.organizationHeadId = organizationHeadId;
-        this.organizationHead = organizationHead;
-        this.dojoIds = dojoIds;
-        this.dojos = dojos;
-        this.contactInformation = contactInformation;
-    }
-
-    // toString method
-    @Override
-    public String toString() {
-        return "Organization [id=" + id + ", name=" + name + ", info=" + info + ", organizationHeadId="
-                + organizationHeadId + ", organizationHead=" + organizationHead + ", dojoIds=" + dojoIds + ", dojos="
-                + dojos + ", contactInformation=" + contactInformation + "]";
-    }
 }
