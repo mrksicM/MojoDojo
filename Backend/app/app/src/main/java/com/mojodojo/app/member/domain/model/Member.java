@@ -6,23 +6,46 @@ import com.mojodojo.app.contactInformation.domain.ContactInformation;
 import com.mojodojo.app.dojo.domain.model.Dojo;
 import com.mojodojo.app.dojo.domain.model.MemberRoleEnum;
 import com.mojodojo.app.dojo.domain.model.MonthlyFeeEnum;
+import com.mojodojo.app.event.domain.model.Event;
+import com.mojodojo.app.organization.domain.model.Organization;
 
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * Represents a Member entity in the application.
+ */
+@Entity
+@Table(name = "members")
+@Data // Generates getters, setters, toString, equals, and hashCode methods.
+@NoArgsConstructor // Generates a no-args constructor.
+@AllArgsConstructor // Generates a constructor with all arguments.
+@Builder // Generates a builder pattern for creating instances.
 public class Member {
 
     // Fields
 
     // Personal Information
-    public String id;
+    @Id
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.AUTO)
+    public Long id;
     public String firstName;
     public String lastName;
     public LocalDateTime dateOfBirth;
 
     // Contact Information
+    @Embedded
     public ContactInformation contactInformation;
-
-    // Member Relationships
-    public String dojoId;
-    public Dojo dojo;
 
     // Membership Information
     public String registrationId;
@@ -31,131 +54,27 @@ public class Member {
     public MonthlyFeeEnum monthlyFee;
     public MemberRoleEnum memberRole;
 
-    // Getters and Setters
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public LocalDateTime getDateOfBirth() {
-        return dateOfBirth;
-    }
-
-    public void setDateOfBirth(LocalDateTime dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
-
-    public ContactInformation getContactInformation() {
-        return contactInformation;
-    }
-
-    public void setContactInformation(ContactInformation contactInformation) {
-        this.contactInformation = contactInformation;
-    }
-
-    public String getDojoId() {
-        return dojoId;
-    }
-
-    public void setDojoId(String dojoId) {
-        this.dojoId = dojoId;
-    }
-
-    public Dojo getDojo() {
-        return dojo;
-    }
-
-    public void setDojo(Dojo dojo) {
-        this.dojo = dojo;
-    }
-
-    public String getRegistrationId() {
-        return registrationId;
-    }
-
-    public void setRegistrationId(String registrationId) {
-        this.registrationId = registrationId;
-    }
-
-    public String getBeltColor() {
-        return beltColor;
-    }
-
-    public void setBeltColor(String beltColor) {
-        this.beltColor = beltColor;
-    }
-
-    public String getBeltLevel() {
-        return beltLevel;
-    }
-
-    public void setBeltLevel(String beltLevel) {
-        this.beltLevel = beltLevel;
-    }
-
-    public MonthlyFeeEnum getMonthlyFee() {
-        return monthlyFee;
-    }
-
-    public void setMonthlyFee(MonthlyFeeEnum monthlyFee) {
-        this.monthlyFee = monthlyFee;
-    }
-
-    public MemberRoleEnum getMemberRole() {
-        return memberRole;
-    }
-
-    public void setMemberRole(MemberRoleEnum memberRole) {
-        this.memberRole = memberRole;
-    }
-
-    // Default Constructor
-    public Member() {
-    }
-
-    // Parameterized Constructor
-    public Member(String id, String firstName, String lastName, LocalDateTime dateOfBirth,
-            ContactInformation contactInformation, String dojoId, Dojo dojo, String registrationId, String beltColor,
-            String beltLevel, MonthlyFeeEnum monthlyFee, MemberRoleEnum memberRole) {
-        this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.dateOfBirth = dateOfBirth;
-        this.contactInformation = contactInformation;
-        this.dojoId = dojoId;
-        this.dojo = dojo;
-        this.registrationId = registrationId;
-        this.beltColor = beltColor;
-        this.beltLevel = beltLevel;
-        this.monthlyFee = monthlyFee;
-        this.memberRole = memberRole;
-    }
-
-    // toString method
-    @Override
-    public String toString() {
-        return "Member [id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + ", dateOfBirth="
-                + dateOfBirth + ", contactInformation=" + contactInformation + ", dojoId=" + dojoId + ", dojo=" + dojo
-                + ", registrationId=" + registrationId + ", beltColor=" + beltColor + ", beltLevel=" + beltLevel
-                + ", monthlyFee=" + monthlyFee + "]";
-    }
+    // Member Relationships
+    // reflects the member's dojo
+    @ManyToOne
+    @JoinColumn(name = "dojoId")
+    public Dojo dojo;
+    // reflects the member's dojo as a lead instructor or chief instructor
+    @OneToOne(mappedBy = "dojoCho")
+    private Dojo ledDojo;
+    // reflects the member's organization as a head member
+    @OneToOne(mappedBy = "organizationHead")
+    private Organization ledOrganization;
+    // reflects the member's events as a host
+    @ManyToOne
+    @JoinColumn(name = "eventHostId")
+    public Event hostedEvent;
+    // reflects the member's events as an organizer
+    @ManyToOne
+    @JoinColumn(name = "eventOrganizerId")
+    public Event organizedEvent;
+    // reflects the member's events as a participant
+    @ManyToOne
+    @JoinColumn(name = "eventParticipantId")
+    public Event participatedEvent;
 }
