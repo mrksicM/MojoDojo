@@ -54,4 +54,12 @@ public class Event {
     // reflects the event's participating members
     @OneToMany(mappedBy = "participatedEvent", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     public List<Member> eventParticipantsList;
+
+    public Event(String name, String info, LocalDateTime startDate, LocalDateTime endDate, List<Integer> eventFees) {
+        this.name = name;
+        this.info = info;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.eventFees = eventFees;
+    }
 }
