@@ -58,4 +58,10 @@ public class Organization {
     // public Organization organizationTop;
     // public List<String> organizationSubIds;
     // public List<Organization> organizationSub;
+
+    public Organization(String name, String info, ContactInformation contactInformation) {
+        this.name = name;
+        this.info = info;
+        this.contactInformation = contactInformation;
+    }
 }

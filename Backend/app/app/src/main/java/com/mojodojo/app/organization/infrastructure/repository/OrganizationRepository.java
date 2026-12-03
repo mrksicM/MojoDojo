@@ -1,4 +1,4 @@
-package com.mojodojo.app.organization.domain.repository;
+package com.mojodojo.app.organization.infrastructure.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

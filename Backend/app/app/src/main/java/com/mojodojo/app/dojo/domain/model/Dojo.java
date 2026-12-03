@@ -56,4 +56,10 @@ public class Dojo {
     // reflects the dojo's members
     @OneToMany(mappedBy = "dojo", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     public List<Member> members;
+
+    public Dojo(String name, String info, ContactInformation contactInformation) {
+        this.name = name;
+        this.info = info;
+        this.contactInformation = contactInformation;
+    }
 }

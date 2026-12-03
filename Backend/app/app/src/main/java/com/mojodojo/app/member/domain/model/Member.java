@@ -77,4 +77,18 @@ public class Member {
     @ManyToOne
     @JoinColumn(name = "eventParticipantId")
     public Event participatedEvent;
+
+    public Member(String firstName, String lastName, LocalDateTime dateOfBirth, ContactInformation contactInformation,
+            String registrationId, String beltColor, String beltLevel, MonthlyFeeEnum monthlyFee,
+            MemberRoleEnum memberRole) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.dateOfBirth = dateOfBirth;
+        this.contactInformation = contactInformation;
+        this.registrationId = registrationId;
+        this.beltColor = beltColor;
+        this.beltLevel = beltLevel;
+        this.monthlyFee = monthlyFee;
+        this.memberRole = memberRole;
+    }
 }
